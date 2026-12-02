@@ -1,0 +1,67 @@
+{
+  "template": "compare.html",
+  "kicker": "فقرة السبت",
+  "title": "مقـارنـة",
+  "category": "LUXURY",
+  "subtitle": "لو *خيروك* بين هالثلاث... شنو بيكون اختيارك؟",
+  "askLine": "اكتب 1 أو 2 أو 3 بالتعليقات 👇",
+  "rows": [
+    {
+      "icon": "engine",
+      "label": "المحرك"
+    },
+    {
+      "icon": "power",
+      "label": "القوة"
+    },
+    {
+      "icon": "fuel",
+      "label": "العزم"
+    },
+    {
+      "icon": "drive",
+      "label": "الدفع"
+    }
+  ],
+  "cars": [
+    {
+      "en": "BMW 740",
+      "ar": "بي ام الفئة السابعة",
+      "year": "2026",
+      "photo": "photos/compare/bmw-740.jpg",
+      "cutout": false,
+      "values": [
+        "3.0 تيربو 6 سلندر",
+        "375 حصان",
+        "540 نيوتن.م",
+        "رباعي xDrive"
+      ]
+    },
+    {
+      "en": "S 500",
+      "ar": "مرسيدس S كلاس",
+      "year": "2026",
+      "photo": "photos/compare/mercedes-s500.jpg",
+      "cutout": false,
+      "values": [
+        "3.0 تيربو 6 سلندر",
+        "442 حصان",
+        "560 نيوتن.م",
+        "رباعي 4MATIC"
+      ]
+    },
+    {
+      "en": "CT5-V BLACKWING",
+      "ar": "كاديلاك CT5-V بلاكوينج",
+      "year": "2026",
+      "photo": "photos/compare/cadillac-ct5-blackwing.jpg",
+      "cutout": false,
+      "values": [
+        "6.2 V8 سوبرتشارج",
+        "668 حصان",
+        "893 نيوتن.م",
+        "خلفي"
+      ]
+    }
+  ]
+}
