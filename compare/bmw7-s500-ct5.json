@@ -1,5 +1,6 @@
 {
   "template": "compare.html",
+  "layout": "rows",
   "kicker": "فقرة السبت",
   "title": "مقـارنـة",
   "category": "LUXURY",

@@ -52,7 +52,6 @@
   .pic img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply;
     -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 70%, transparent 100%);
             mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 70%, transparent 100%); }
-  /* صورة حقيقية بخلفيتها: السيارة كاملة بدون قص، والفراغ أبيض */
   /* صورة حقيقية بخلفيتها: السيارة كاملة وكبيرة بدون قص (نقص الصورة على السيارة بنسبة 1.75)، والفراغ أبيض */
   .pic.box { height: auto; aspect-ratio: 1.75; padding: 6px 6px 0; }
   .pic.box img { width: 100%; height: 100%; object-fit: contain; border-radius: 18px; mix-blend-mode: normal;
@@ -87,8 +86,43 @@
   .ask .q { font-weight: 1000; font-size: 44px; line-height: 1.1; }
   .ask .q em { font-style: normal; color: var(--orange); }
   .ask .a { font-weight: 800; font-size: 24px; color: var(--muted); }
-  .foot { position: absolute; bottom: 40px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 24px; }
-  .foot b { color: #fff; background: var(--ink); border-radius: 10px; padding: 0 12px 4px; margin: 0 4px; direction: ltr; display: inline-block; }
+  /* شريط الإعلان: ملوّن عشان يلفت الانتباه، و«2 دينار» بارزة بالأصفر */
+  .foot { position: absolute; bottom: 26px; left: 70px; right: 70px; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: linear-gradient(90deg, var(--orange), #ff7a1a 50%, var(--orange)); color: #fff; border-radius: 22px; padding: 8px 18px 12px;
+    font-weight: 900; font-size: 26px; box-shadow: 0 10px 22px rgba(255,90,10,.35); white-space: nowrap; }
+  .foot .kd { background: #ffd400; color: var(--ink); font-weight: 1000; font-size: 36px; line-height: 1.1; padding: 0 16px 6px;
+    border-radius: 14px; transform: rotate(-4deg); box-shadow: 0 5px 0 var(--ink); display: inline-block; }
+  .foot b { color: var(--ink); background: #fff; border-radius: 10px; padding: 0 10px 4px; direction: ltr; display: inline-block; }
+
+  /* ===== تخطيط الصفوف (layout: "rows"): كل سيارة بصف، والصورة كبيرة ===== */
+  .titleline { display: block; }
+  .info { display: contents; }
+  body.lrows .logo { top: 20px; }
+  body.lrows .head { top: 88px; }
+  body.lrows .kicker { font-size: 28px; padding: 0 24px 4px; }
+  body.lrows .titleline { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 2px; }
+  body.lrows .h1 { font-size: 72px; margin: 0; }
+  body.lrows .h2 { font-size: 88px; line-height: 1.1; }
+  body.lrows .h2 .spark { display: none; }
+  body.lrows .sub { font-size: 27px; margin-top: 0; }
+  body.lrows .cols { top: 302px; left: 18px; right: 18px; grid-template-columns: 1fr; gap: 12px; }
+  body.lrows .col { display: flex; height: 262px; padding: 0; overflow: hidden; border-radius: 24px; }
+  body.lrows .pic.box { flex: none; width: 458px; height: 262px; padding: 0; aspect-ratio: auto; }
+  body.lrows .pic.box img { border-radius: 0; object-fit: cover; }
+  body.lrows .num { top: 10px; right: 10px; width: 54px; height: 54px; font-size: 30px; }
+  body.lrows .info { display: flex; flex-direction: column; justify-content: center; flex: 1; padding: 8px 18px 10px; min-width: 0; }
+  body.lrows .name { margin: 0 4px; }
+  body.lrows .name .en { font-size: 32px; }
+  body.lrows .name .ar { font-size: 20px; }
+  body.lrows .year { margin-top: 2px; font-size: 22px; }
+  body.lrows .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; margin: 2px 0 0; }
+  body.lrows .row { padding: 6px 2px; }
+  body.lrows .row .v { font-size: 22px; }
+  body.lrows .vs { width: 60px; height: 60px; font-size: 26px; right: 199px; }
+  body.lrows .vs.a { top: 238px; } body.lrows .vs.b { top: 512px; }
+  body.lrows .ask { bottom: 112px; padding: 6px 20px 10px; gap: 16px; }
+  body.lrows .ask .bubble { width: 56px; height: 56px; } body.lrows .ask .bubble svg { width: 32px; height: 32px; }
+  body.lrows .ask .q { font-size: 36px; } body.lrows .ask .a { font-size: 21px; }
 </style>
 </head>
 <body>
@@ -102,11 +136,13 @@
 
   <div class="head">
     <div class="kicker" data-k="kicker"></div>
+    <div class="titleline">
     <div class="h1" data-k="title"></div>
     <div class="h2">
       <svg class="spark" viewBox="0 0 54 54"><path d="M10 8l16 18M4 30h18M24 4l4 18" stroke="#ff5a0a" stroke-width="7" stroke-linecap="round"/></svg>
       <span data-k="category"></span>
       <svg class="spark" viewBox="0 0 54 54" style="transform:scaleX(-1)"><path d="M10 8l16 18M4 30h18M24 4l4 18" stroke="#ff5a0a" stroke-width="7" stroke-linecap="round"/></svg>
+    </div>
     </div>
     <div class="sub" id="sub"></div>
   </div>
@@ -117,7 +153,7 @@
     <div class="bubble"><svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><circle cx="8" cy="10.5" r="1.5" fill="#ff5a0a"/><circle cx="12" cy="10.5" r="1.5" fill="#ff5a0a"/><circle cx="16" cy="10.5" r="1.5" fill="#ff5a0a"/></svg></div>
     <div><div class="q">أي سيارة <em>تختار؟</em></div><div class="a" data-k="askLine"></div></div>
   </div>
-  <div class="foot">عندك سيارة للبيع؟ أعلن عندنا بـ 2 دينار · واتساب <b>66071514</b></div>
+  <div class="foot">عندك سيارة للبيع؟ أعلن عندنا بـ <span class="kd">2 دينار</span> بس! واتساب <b>66071514</b></div>
 
 <script>
   // أيقونات الصفوف حسب المفتاح
@@ -136,6 +172,7 @@
   const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   window.fill = (d) => {
     document.querySelectorAll('[data-k]').forEach(el => el.textContent = d[el.dataset.k] ?? '');
+    document.body.classList.toggle('lrows', d.layout === 'rows');
     document.querySelector('.kicker').style.display = d.kicker ? '' : 'none';
     document.getElementById('sub').innerHTML = esc(d.subtitle || '').replace(/\*(.+?)\*/g, '<em>$1</em>');
     const rows = d.rows || [];
@@ -145,12 +182,14 @@
       <div class="col">
         <div class="num">${i + 1}</div>
         <div class="pic ${c.cutout === false ? 'box' : ''}"><img src="../${esc(c.photo)}" style="object-position:${esc(c.photoPosition || 'center')};${c.flip ? 'transform:scaleX(-1)' : ''}"></div>
+        <div class="info">
         <div class="name"><div class="en">${esc(c.en)}</div><div class="ar">${esc(c.ar)}</div></div>
         ${c.year ? `<div class="year">${esc(c.year)}</div>` : ''}
         <div class="rows ${labelsOnly ? 'labels' : ''}">${rows.map((r, j) => `
           <div class="row"><svg viewBox="0 0 24 24">${ICONS[r.icon] || ''}</svg>
             <div><div class="t">${esc(r.label)}</div>${labelsOnly ? '' :
               `<div class="v ${/^[\x00-\x7F]+$/.test(c.values[j] || '') ? 'ltr' : ''}">${esc(c.values[j] || '—')}</div>`}</div></div>`).join('')}
+        </div>
         </div>
       </div>`).join('') + '<div class="vs a">VS</div><div class="vs b">VS</div>';
     const imgs = [...document.querySelectorAll('.pic img')];
