@@ -1,0 +1,19 @@
+{
+  "template": "compare.html",
+  "kicker": "تحدي الثلاثاء",
+  "title": "مقـارنـة",
+  "category": "SUV",
+  "subtitle": "لو كانت الميزانية *وحدة*... شنو بيكون اختيارك؟",
+  "askLine": "اكتب 1 أو 2 أو 3 بالتعليقات 👇",
+  "rows": [
+    { "icon": "engine", "label": "المحرك" },
+    { "icon": "power",  "label": "القوة" },
+    { "icon": "drive",  "label": "الدفع" },
+    { "icon": "seats",  "label": "المقاعد" }
+  ],
+  "cars": [
+    { "en": "JETOUR T2", "ar": "جيتور T2",  "year": "2025", "photo": "photos/compare/jetour-t2.jpg", "values": ["2.0 تيربو", "254 حصان", "4x4", "5 ركاب"] },
+    { "en": "HAVAL H9",  "ar": "هافال H9",  "year": "2025", "photo": "photos/compare/haval-h9.jpg",  "values": ["2.0 تيربو", "218 حصان", "4x4", "7 ركاب"] },
+    { "en": "DENZA B5",  "ar": "دينزا B5",  "year": "2025", "photo": "photos/compare/denza-b5.jpg",  "values": ["هايبرد بلج-إن", "677 حصان", "4x4", "5 ركاب"] }
+  ]
+}
