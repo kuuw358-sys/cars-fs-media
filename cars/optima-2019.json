@@ -1,0 +1,15 @@
+{
+  "brand": "كيا",
+  "model": "OPTIMA",
+  "badge": "للبيع",
+  "photo": "photos/optima-2019-p1.jpg",
+  "photoFit": "cover",
+  "photoPosition": "center 55%",
+  "year": "2019",
+  "mileage": "135 ألف كم",
+  "service": "وارد الوكالة",
+  "inspection": "شرط الفحص",
+  "price": "2,200",
+  "currency": "K.D",
+  "phone": "60300987"
+}
