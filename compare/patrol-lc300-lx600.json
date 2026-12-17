@@ -1,0 +1,23 @@
+{
+  "template": "compare.html",
+  "layout": "rows",
+  "kicker": "فقرة الثلاثاء",
+  "title": "مقـارنـة",
+  "category": "SUV",
+  "subtitle": "ملوك البر... *شنو* بيكون اختيارك؟",
+  "askLine": "اكتب 1 أو 2 أو 3 بالتعليقات 👇",
+  "rows": [
+    { "icon": "engine", "label": "المحرك" },
+    { "icon": "power",  "label": "القوة" },
+    { "icon": "fuel",   "label": "العزم" },
+    { "icon": "drive",  "label": "الدفع" }
+  ],
+  "cars": [
+    { "en": "PATROL", "ar": "نيسان باترول LE بلاتينيوم", "year": "2026", "photo": "photos/compare/nissan-patrol.jpg", "cutout": false,
+      "values": ["3.5 V6 تيربو مزدوج", "425 حصان", "700 نيوتن.م", "رباعي 4x4"] },
+    { "en": "LAND CRUISER", "ar": "تويوتا لاندكروزر GR سبورت", "year": "2026", "photo": "photos/compare/toyota-lc300.jpg", "cutout": false,
+      "values": ["3.5 V6 تيربو مزدوج", "409 حصان", "650 نيوتن.م", "رباعي 4x4"] },
+    { "en": "LEXUS LX 600", "ar": "لكزس LX 600", "year": "2026", "photo": "photos/compare/lexus-lx600.jpg", "cutout": false,
+      "values": ["3.4 V6 تيربو مزدوج", "409 حصان", "650 نيوتن.م", "رباعي 4x4"] }
+  ]
+}
